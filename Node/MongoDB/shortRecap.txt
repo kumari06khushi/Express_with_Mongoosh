@@ -1,0 +1,71 @@
+
+Project/
+│
+├── models/
+│      user.js
+│
+├── controllers/
+│      user.js
+│
+├── routes/
+│      user.js
+│
+├── connection.js
+│
+├── index.js
+│
+├── package.json
+
+Step 1: Model
+models/user.js
+The Model defines how data is stored in MongoDB.
+
+
+Step 2: Controller
+controllers/user.js
+The Controller contains the logic.
+
+Notice the import:
+Controller imports the Model because it needs to read/write the database.
+
+
+Step 3: Route
+routes/user.js
+The Route decides which controller should run for a URL.
+Notice the import:
+Routes import Controllers.
+
+
+
+Step 4: index.js
+Now connect everything.
+
+Notice the import:
+Index imports Routes.
+
+
+Step 5: connection.js
+index.js imports connection
+
+
+
+Client
+   │
+   ▼
+index.js
+app.use("/users", userRouter)
+   │
+   ▼
+routes/user.js
+router.post("/")
+   │
+   ▼
+controllers/user.js
+createUser()
+   │
+   ▼
+models/user.js
+User.create()
+   │
+   ▼
+MongoDB

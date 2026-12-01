@@ -1,0 +1,55 @@
+
+**** exports ****
+
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+
+const JWT_SECRET = "X@a*b*c$hospital#@Y";
+
+***** admin login function****
+
+async function loginAdmin(req, res) {
+    try {
+
+  const { email, password } = req.body;
+
+    if (!email || !password) {
+            return res.status(400).json({
+                error: "Please provide email and password."
+            });
+        }
+
+ const myAdmin = await Admin.findOne({ email }); 
+
+    if (!myAdmin) {
+    return res.status(401).json({
+        error: "Invalid email or password."
+    });
+   }
+   const isMatch = await bcrypt.compare(password, myAdmin.password);
+
+  if (!isMatch) {
+    return res.status(401).json({
+        error: "Invalid email or  password."
+    });
+}  
+
+const token = jwt.sign(
+    { adminCode: myAdmin.adminCode },
+    JWT_SECRET,
+    { expiresIn: "1h" }
+);
+
+  return res.json({
+    message: "Admin login successful.", token
+    });
+
+    } 
+    catch (err) {
+        return res.status(500).json({
+            error: err.message
+        });
+    }
+}
+
+module.exports = {loginAdmin};

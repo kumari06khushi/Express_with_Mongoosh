@@ -1,0 +1,145 @@
+const Student = require("../models/student");
+
+// ======================
+// Add Student
+// ======================
+async function addStudent(req, res) {
+    try {
+        const { id, name, age, course } = req.body;
+
+        if (!id || !name || !age || !course) {
+            return res.status(400).json({
+                error: "All required fields must be provided."
+            });
+        }
+
+        // Check if student with same ID already exists
+        const existingStudent = await Student.findOne({ id });
+
+        if (existingStudent) {
+            return res.status(400).json({
+                error: "Student ID already exists."
+            });
+        }
+
+        const student = await Student.create({
+            id,
+            name,
+            age,
+            course,
+        });
+
+        return res.status(201).json({
+            message: "Student added successfully",
+            student,
+        });
+
+    } catch (err) {
+        return res.status(500).json({
+            error: err.message,
+        });
+    }
+}
+
+// ======================
+// Get Student by ID
+// ======================
+async function getStudent(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        const student = await Student.findOne({ id });
+
+        if (!student) {
+            return res.status(404).json({
+                error: "This student ID does not exist."
+            });
+        }
+
+        return res.json(student);
+
+    } catch (err) {
+        return res.status(500).json({
+            error: err.message,
+        });
+    }
+}
+
+// ======================
+// Update Student
+// ======================
+async function updateStudent(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        const student = await Student.findOne({ id });
+
+        if (!student) {
+            return res.status(404).json({
+                error: "This student ID does not exist."
+            });
+        }
+
+        const { age, course } = req.body;
+
+        if (age !== undefined) {
+            student.age = age;
+        }
+
+        if (course !== undefined) {
+            student.course = course;
+        }
+
+        await student.save();
+
+        return res.json({
+            message: "Student updated successfully",
+            student,
+        });
+
+    } catch (err) {
+        return res.status(500).json({
+            error: err.message,
+        });
+    }
+}
+
+// ======================
+// Delete Student
+// ======================
+async function deleteStudent(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        const deletedStudent = await Student.findOneAndDelete({ id });
+
+        if (!deletedStudent) {
+            return res.status(404).json({
+                error: "This student ID does not exist."
+            });
+        }
+
+        return res.json({
+            message: "Student deleted successfully",
+            student: deletedStudent,
+        });
+
+    } catch (err) {
+        return res.status(500).json({
+            error: err.message,
+        });
+    }
+}
+
+module.exports = {
+    addStudent,
+    getStudent,
+    updateStudent,
+    deleteStudent,
+};
+
+
+
+
+
+

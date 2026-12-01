@@ -1,0 +1,72 @@
+const express = require("express");
+const mongoose = require("mongoose");
+
+
+const app = express();
+const PORT = 8000;
+
+//connection
+mongoose.connect('mongodb://127.0.0.1:27017/youtube-app-1')
+.then(()=> console.log("MongoDB connected"))
+.catch((err) => console.log("Mongo Error",err));
+
+
+//Schema
+const userSchema = new mongoose.Schema({
+   firstName:{
+    type: String,
+    require: true,
+   } ,
+   lastName: {
+    type: String,
+   },
+   email: {
+    type: String,
+    require: true,
+    unique: true,
+   },
+   gender:{
+      type: String,
+   },
+},
+{timestamps: true}
+);
+
+
+//Model
+const User = mongoose.model("user",userSchema);
+
+app.post("/api/users",async(req, res)=>{
+    //TOO - Create new user
+    const body = req.body;
+
+    if(
+      !body ||
+      !body.firstName ||
+      !body.lastName ||
+      !body.email ||
+      !body.gende
+    ) {
+    return res.status(400).json({msg: "All field are req..."});
+   }
+    
+    const result = await User.create({
+firstName: body.firstName,
+lastName: body.lastName,
+email: body.email ,
+gender: body.gende,
+    });
+    console.log('result', result);
+
+return res.status(201).json({msg: "success"});
+
+
+});
+
+
+app.listen(PORT,()=> console.log(`server started at Port:$(PORT)`))
+
+
+// ***** NOTES   ********
+
+// before modelising 

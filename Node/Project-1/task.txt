@@ -1,0 +1,13 @@
+REST API - JOSN
+
+GET /user - HTML Docuemnt Render
+GET /api/users - List all users JSON Data
+
+GET /user/1 - Get the user with ID 1
+GET /user/2 - Get the user with ID 2
+
+POST /users - create new user 
+
+POST /user/id - Edit the user with id 
+
+DELETE /users/1 - Delete the user with id 
